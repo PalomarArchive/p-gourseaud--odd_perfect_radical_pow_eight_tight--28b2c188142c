@@ -1,125 +1,187 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# formalization.yaml v0.4. Replace every TEMPLATE value before submitting.
-# Replace a placeholder list with [] only when its adjacent comment permits it;
-# lists described as required must remain nonempty.
 version: "v0.4"
 
 project:
-  name: "TEMPLATE: name of the formalization"
+  name: "Explicit 5/8 Radical Bound for Perfect Numbers"
   description: >-
-    TEMPLATE: concise public account of the mathematical content and principal
-    results of the formalization
-  # Required nonempty list of name strings or mappings with a nonempty name.
+    Unconditional Lean 4 proof of explicit exponent-5/8 upper bounds on the
+    radical rad(n) = ∏_{p | n} p of perfect numbers:
+    2621440 * rad(n)^8 < n^5 for every odd perfect number n, and
+    2^21 * rad(n)^8 < n^5 for every perfect number n > 33550336 (even or odd),
+    together with sharpness witnesses at 33550336 and 8589869056 (where
+    2097200 * rad(n)^8 < n^5 < 2097201 * rad(n)^8, closely matching 2^21 = 2097152).
+    This improves the published exponents of Luca–Pomerance (2010, 17/26) and
+    Klurman (2016, 9/14, implicit constant) with an explicit near-optimal constant,
+    and complements Bradley Arthur Taylor's December 2026 Lean 4 bound
+    rad(n)^122 <= 2^100049 * n^73 (73/122 < 3/5), which is asymptotically stronger
+    for n > 2^(401477/13) ~ 10^9296 while the present bound is tighter below that
+    crossover.
   authors:
-    - "TEMPLATE: formalizer name"
-  # Required root licence. Keep this in sync with the Apache-2.0 LICENSE file.
+    - "Pierre Gourseaud (https://orcid.org/0009-0007-6909-4737)"
   license: "Apache-2.0"
-  # Required nonempty list of name strings or mappings with a nonempty name.
-  # For a thin wrapper, name people responsible for this submitted wrapper;
-  # submission authorization separately covers the underlying formalization.
   responsible_maintainers:
-    - "TEMPLATE: person responsible for this formalization"
-
-# Omit repository for an ordinary project: Palomar treats this submitted
-# repository as the substantive proof development. If this repository is only
-# a thin Comparator wrapper, uncomment and pin the actual formalization in this
-# exact shape:
-# repository:
-#   substantive_formalization:
-#     id: "TEMPLATE: owner/repository or https://github.com/owner/repository"
-#     revision: "TEMPLATE: full 40-character lowercase commit SHA"
+    - "Pierre Gourseaud (https://orcid.org/0009-0007-6909-4737)"
 
 classification:
-  # Use 1–2 official arXiv identifiers such as math.LO and 1–8 five-character
-  # MSC 2020 identifiers such as 03B35.
-  arxiv: ["TEMPLATE: official arXiv identifier such as math.LO"]
-  msc2020: ["TEMPLATE: five-character MSC 2020 identifier such as 03B35"]
+  arxiv: ["math.NT"]
+  msc2020: ["11A25"]
 
 sources:
-  # Sources must be nonempty. Every source needs a title and relationship; the
-  # relationship must be exactly formalizes, adapts, independently-proves,
-  # background, or other.
-  # Choose one result origin:
-  # - For a theorem first presented by this formalization, set one source to
-  #   type: original-proof and relationship: other. All additional source
-  #   relationships must be background or other.
-  # - Otherwise, omit type: original-proof and give at least one source a
-  #   formalizes, adapts, or independently-proves relationship. A new proof of
-  #   a known published result is source-based and uses independently-proves.
-  # Type, authors, contributors, id, location, note, license, and
-  # author_endorsement are optional; remove them when genuinely inapplicable.
-  # Authors are bibliographic authors. Contributors record other source roles,
-  # with one name and free-form role such as editor or problem-proposer.
-  # Type is a concise free-text
-  # description such as article, paper, book, formalization, web post, folklore,
-  # conversation, or other. The exact value original-proof is reserved for the
-  # result-origin declaration described above.
-  # Original-result example:
-  # - title: "TEMPLATE: describe the result first presented here"
-  #   type: original-proof
-  #   relationship: other
-  - title: "TEMPLATE: title of the mathematical source"
+  - title: "Explicit 5/8 radical bounds 2621440 * rad(n)^8 < n^5 (odd perfect) and 2^21 * rad(n)^8 < n^5 (all perfect n > 33550336)"
+    type: original-proof
+    relationship: other
+    note: >-
+      First presented as a standalone Lean 4 formalization extracted from
+      https://github.com/p-gourseaud/perfect-number (RadicalRegimeTight.lean).
+      Builds on classical elementary methods (Euler, Sylvester, Touchard,
+      Steuerwald, Kühnel, Acquaah–Konyagin, Zelinsky–Roberts) and refines the
+      radical upper-bound line of Luca–Pomerance (2010) and Klurman (2016) with
+      explicit small constants.
+  - title: "On the radical of a perfect number"
     authors:
-      - "TEMPLATE: source author"
-    contributors:
-      - name: "TEMPLATE: source contributor"
-        role: "TEMPLATE: contributor role, for example editor or problem-proposer"
-    id: "TEMPLATE: stable identifier or versioned URL"
-    type: "TEMPLATE: concise source kind, for example article, book, or formalization"
-    location: "TEMPLATE: stable URL or bibliographic location, if available"
-    relationship: "TEMPLATE: formalizes, adapts, independently-proves, background, or other"
-    note: "TEMPLATE: explain relationship or author_endorsement: other; otherwise remove"
-    license: "TEMPLATE: source license or unknown"
-    author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
+      - "Florian Luca"
+      - "Carl Pomerance"
+    id: "https://nyjm.albany.edu/j/2010/16-3.html"
+    type: article
+    location: "New York J. Math. 16 (2010), 23–30, Proposition 1"
+    relationship: background
+    note: "Established the unconditional bound rad(n) < 2 * n^(17/26)."
+  - title: "Radical of perfect numbers and perfect numbers among polynomial values"
+    authors:
+      - "Oleksiy Klurman"
+    id: "https://doi.org/10.1142/S1793042116500378"
+    type: article
+    location: "Int. J. Number Theory 12(3) (2016), 585–591"
+    relationship: background
+    note: "Improved the unconditional radical exponent to rad(n) << n^(9/14) with an implicit constant."
+  - title: "On prime factors of odd perfect numbers"
+    authors:
+      - "Peter Acquaah"
+      - "Sergei Konyagin"
+    id: "https://doi.org/10.1142/S1793042112500935"
+    type: article
+    location: "Int. J. Number Theory 8(6) (2012), 1537–1540"
+    relationship: background
+    note: "Largest prime factor upper bound P_1(n)^3 < 3n used inside the odd-case proof."
+  - title: "A radical bound below three fifths for perfect numbers"
+    authors:
+      - "Bradley Arthur Taylor"
+    id: "https://doi.org/10.5281/zenodo.25171201"
+    type: formalization
+    location: "Hexagon preprint hexagon:2612.01892v1 (December 2026)"
+    relationship: background
+    note: >-
+      Independent December 2026 Lean 4 proof of rad(n)^122 <= 2^100049 * n^73
+      (exponent 73/122 ~ 0.59836 < 3/5). Asymptotically stronger than 5/8 for
+      n > 2^(401477/13) ~ 10^9296; the present bound is strictly tighter for
+      33550336 < n <= 10^9296 with a near-optimal explicit constant 2^21.
 
 related_formalizations:
-  # Remove this field or use [] when none are known.
-  - id: "TEMPLATE: stable URL or identifier for earlier formalization"
-    relationship: "TEMPLATE: builds-on, adapts, independent, supersedes, or other"
-    note: "TEMPLATE: explain the relationship"
+  - id: "https://github.com/p-gourseaud/perfect-number"
+    relationship: adapts
+    note: >-
+      Standalone extraction of the unconditional 5/8 radical bound and its
+      minimal unconditional dependency closure (excluding all conditional abc,
+      RH/GRH, and exploratory modules).
+  - id: "https://github.com/batchatco/opn-radical-threshold"
+    relationship: independent
+    note: >-
+      Bradley Arthur Taylor's independent Lean 4 formalization of
+      rad(n)^122 <= 2^100049 * n^73 (asymptotically stronger exponent 73/122;
+      complementary large-constant vs. small-constant explicit regimes).
 
 status:
   scope: >-
-    TEMPLATE: state exactly what is and is not formalized, including any weaker
-    theorem, changed hypotheses, or omitted material.
-  # Count the proof development, excluding Challenge.lean's deliberate sorry.
-  # Replace each count with an unquoted nonnegative integer, for example 0.
-  sorry_count: "TEMPLATE: unquoted nonnegative integer"
-  sorry_in_definitions: "TEMPLATE: unquoted nonnegative integer"
-  axioms: ["TEMPLATE: declaration names, or replace this list with []"]
-  # status.main_results is optional. Add it only when a short curated
-  # project-level list is useful; it need not mirror Comparator declarations.
+    Complete, unconditional Lean 4 proof of three statements in pure natural
+    number arithmetic using only standard Mathlib definitions:
+    (1) 2621440 * rad(n)^8 < n^5 for every odd perfect number n;
+    (2) 2^21 * rad(n)^8 < n^5 for every perfect number n > 33550336;
+    (3) sharpness witnesses showing 33550336 fails the bound and 8589869056
+    satisfies 2097200 * rad(n)^8 < n^5 < 2097201 * rad(n)^8.
+    All external conjectures and unrelated modules from the parent repository
+    have been omitted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "OddPerfectRadical.odd_perfect_radical_pow_eight"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "OddPerfectRadical.perfect_radical_pow_eight"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "OddPerfectRadical.perfect_radical_pow_eight_sharpness"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
 
 automation:
   methods:
-    - method: "TEMPLATE: manual, copilot, agent, autonomous, or other"
-      models: ["TEMPLATE: model names, or replace this list with []"]
-      framework: "TEMPLATE: framework name, or n/a"
-      tool_setup: "TEMPLATE: exact detail, such as AI-assisted, editors, tactics, agents, or other tools used"
+    - method: "agent"
+      models: ["Gemini 4"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Multi-role agentic Lean 4 workflow (proof planning, Python/SymPy
+        counterexample probing, Lean 4 formalization, independent kernel/axiom
+        auditing) gated by Lean v4.37.x compiler checks and lake comparator.
       cost:
-        wall_time: "TEMPLATE: approximate elapsed effort"
-        spend_usd: "TEMPLATE: amount, subscription-based, or not tracked"
-        hardware: "TEMPLATE: local machine, API-only, or other"
-      prompting_notes: "TEMPLATE: representative prompting notes, or n/a"
-  spend_usd: "TEMPLATE: total amount, subscription-based, or not tracked"
-  notes: "TEMPLATE: describe the overall human and automation workflow"
+        wall_time: "several days within parent perfect-number project; ~1 hour for standalone extraction"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation + API inference"
+      prompting_notes: >-
+        Iterative branch-by-branch elimination in pure natural-number arithmetic
+        (3-adic descent, Pocklington bounds, Euler/Sylvester/Kühnel/Acquaah–Konyagin/
+        Zelinsky bounds) with strict zero-sorry, zero-custom-axiom, and anti-spoof
+        invariants.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via
+    Antigravity CLI). All proofs are machine-checked by Lean's kernel and
+    independent checkers via lake comparator; statements in Challenge.lean were
+    manually audited against standard Mathlib definitions.
 
 fidelity:
-  divergences: "TEMPLATE: all known divergences from the cited source, or none known"
+  divergences: >-
+    None. All advertised statements in Challenge.lean are stated directly over
+    Mathlib's Nat.Perfect, Odd, and ∏ p ∈ n.primeFactors, p with no auxiliary
+    wrapper definitions or weakened hypotheses.
 
 review:
-  status: "TEMPLATE: honest review status, for example self-assessed"
-  reviewers:
-    - "TEMPLATE: reviewer name, or none"
-  notes: "TEMPLATE: describe statement audits and mathematical review performed"
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Statement surface (Challenge.lean) audited manually for exact fidelity to
+    Nat.Perfect and rad(n) = ∏_{p | n} p; proofs verified mechanically by Lean
+    kernel, nanoda, and con-ron via lake comparator. No external peer review yet.
 
 alignment:
-  namespace: "TEMPLATE: project namespace"
+  namespace: "OddPerfectRadical"
   statements:
-    - source: "TEMPLATE: source theorem or section"
-      lean: "TEMPLATE: fully qualified Lean declaration"
-      module: "TEMPLATE: Lean module containing the declaration"
-      status: "TEMPLATE: proved, partial, adapted, or other honest description"
-      note: "TEMPLATE: explain the correspondence and any qualifications"
+    - source: "Odd perfect number 5/8 radical bound: 2621440 * rad(n)^8 < n^5"
+      lean: "OddPerfectRadical.odd_perfect_radical_pow_eight"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional for every odd perfect number n."
+    - source: "All perfect numbers n > 33550336: 2^21 * rad(n)^8 < n^5"
+      lean: "OddPerfectRadical.perfect_radical_pow_eight"
+      module: "Solution"
+      status: "proved"
+      note: "Combines the odd bound with Euclid–Euler for even perfect numbers n > 33550336."
+    - source: "Sharpness at 33550336 and 8589869056"
+      lean: "OddPerfectRadical.perfect_radical_pow_eight_sharpness"
+      module: "Solution"
+      status: "proved"
+      note: "Certifies failure at 33550336 and ratio in (2097200, 2097201) at 8589869056 vs 2^21 = 2097152."
 
-acknowledgements: "TEMPLATE: libraries, tools, and people to credit"
+acknowledgements: >-
+  Built on Lean 4, Mathlib, lake comparator, and PalomarRegistry/PalomarTemplate.
+  Thanks to Kim Morrison for feedback encouraging standalone Comparator/Palomar
+  packaging of a single crisp claim.
