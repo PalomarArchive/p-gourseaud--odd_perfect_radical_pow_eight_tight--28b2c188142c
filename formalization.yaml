@@ -8,14 +8,15 @@ project:
     radical rad(n) = ∏_{p | n} p of perfect numbers:
     2621440 * rad(n)^8 < n^5 for every odd perfect number n, and
     2^21 * rad(n)^8 < n^5 for every perfect number n > 33550336 (even or odd),
-    together with sharpness witnesses at 33550336 and 8589869056 (where
-    2097200 * rad(n)^8 < n^5 < 2097201 * rad(n)^8, closely matching 2^21 = 2097152).
-    This improves the published exponents of Luca–Pomerance (2010, 17/26) and
-    Klurman (2016, 9/14, implicit constant) with an explicit near-optimal constant,
-    and complements Bradley Arthur Taylor's December 2026 Lean 4 bound
-    rad(n)^122 <= 2^100049 * n^73 (73/122 < 3/5), which is asymptotically stronger
-    for n > 2^(401477/13) ~ 10^9296 while the present bound is tighter below that
-    crossover.
+    together with sharpness witnesses at 33550336 (which violates the bound)
+    and 8589869056 (where 2097200 * rad(n)^8 < n^5 < 2097201 * rad(n)^8, within
+    0.0023% of 2^21 = 2097152). This sharpens the published journal exponents
+    of Luca–Pomerance (2010, 17/26) and Klurman (2016, 9/14, implicit constant)
+    with a small explicit constant, immediately giving constant-1 odd-case
+    versions of both, and complements Bradley Arthur Taylor's December 2026
+    Lean 4 preprint rad(n)^122 <= 2^100049 * n^73 (73/122 < 3/5), whose
+    crossover lies at n = 2^(401477/13) ~ 10^9296.7, leaving the present bound
+    strictly tighter across 33550336 < n < 10^9296.
   authors:
     - "Pierre Gourseaud (https://orcid.org/0009-0007-6909-4737)"
   license: "Apache-2.0"
@@ -33,16 +34,20 @@ sources:
     note: >-
       First presented as a standalone Lean 4 formalization extracted from
       https://github.com/p-gourseaud/perfect-number (RadicalRegimeTight.lean).
-      Builds on classical elementary methods (Euler, Sylvester, Touchard,
-      Steuerwald, Kühnel, Acquaah–Konyagin, Zelinsky–Roberts) and refines the
-      radical upper-bound line of Luca–Pomerance (2010) and Klurman (2016) with
-      explicit small constants.
+      Builds on classical elementary number-theoretic ingredients (Euler,
+      Sylvester, Touchard, Steuerwald, Kühnel, Acquaah–Konyagin,
+      Zelinsky–Roberts) and refines the radical upper-bound line of
+      Luca–Pomerance (2010) and Klurman (2016) with explicit near-optimal
+      constants in pure natural-number arithmetic. Literature checked against
+      Luca–Pomerance (2010), Acquaah–Konyagin (2012), Klurman (2016), and
+      Taylor (Dec. 2026); no claim of exhaustive literature coverage beyond
+      these cited works is made.
   - title: "On the radical of a perfect number"
     authors:
       - "Florian Luca"
       - "Carl Pomerance"
     id: "https://nyjm.albany.edu/j/2010/16-3.html"
-    type: article
+    type: paper
     location: "New York J. Math. 16 (2010), 23–30, Proposition 1"
     relationship: background
     note: "Established the unconditional bound rad(n) < 2 * n^(17/26)."
@@ -50,44 +55,52 @@ sources:
     authors:
       - "Oleksiy Klurman"
     id: "https://doi.org/10.1142/S1793042116500378"
-    type: article
+    type: paper
     location: "Int. J. Number Theory 12(3) (2016), 585–591"
     relationship: background
-    note: "Improved the unconditional radical exponent to rad(n) << n^(9/14) with an implicit constant."
+    note: >-
+      Improved the unconditional radical exponent to rad(n) << n^(9/14) with an
+      implicit constant, with applications to perfect numbers among polynomial
+      values.
   - title: "On prime factors of odd perfect numbers"
     authors:
       - "Peter Acquaah"
       - "Sergei Konyagin"
     id: "https://doi.org/10.1142/S1793042112500935"
-    type: article
+    type: paper
     location: "Int. J. Number Theory 8(6) (2012), 1537–1540"
     relationship: background
-    note: "Largest prime factor upper bound P_1(n)^3 < 3n used inside the odd-case proof."
+    note: >-
+      Proved P_1(n)^3 < 3n for the largest prime factor of an odd perfect
+      number and gave a simplified proof of rad(n) < 2 * n^(2/3); formalized
+      and used inside the odd-case proof.
   - title: "A radical bound below three fifths for perfect numbers"
     authors:
       - "Bradley Arthur Taylor"
     id: "https://doi.org/10.5281/zenodo.25171201"
-    type: formalization
+    type: paper
     location: "Hexagon preprint hexagon:2612.01892v1 (December 2026)"
     relationship: background
     note: >-
-      Independent December 2026 Lean 4 proof of rad(n)^122 <= 2^100049 * n^73
-      (exponent 73/122 ~ 0.59836 < 3/5). Asymptotically stronger than 5/8 for
-      n > 2^(401477/13) ~ 10^9296; the present bound is strictly tighter for
-      33550336 < n <= 10^9296 with a near-optimal explicit constant 2^21.
+      Independent unrefereed December 2026 preprint and Lean 4 formalization
+      proving rad(n)^122 <= 2^100049 * n^73 (exponent 73/122 ~ 0.59836 < 3/5).
+      Asymptotically stronger than 5/8 for n > 2^(401477/13) ~ 10^9296.7
+      (and 10^9297.1 against the odd bound); the present explicit bound is
+      strictly tighter throughout 33550336 < n < 10^9296.
 
 related_formalizations:
   - id: "https://github.com/p-gourseaud/perfect-number"
     relationship: adapts
     note: >-
       Standalone extraction of the unconditional 5/8 radical bound and its
-      minimal unconditional dependency closure (excluding all conditional abc,
-      RH/GRH, and exploratory modules).
+      minimal unconditional dependency closure from the author's parent
+      repository (excluding all conditional abc, RH/GRH, and exploratory
+      modules).
   - id: "https://github.com/batchatco/opn-radical-threshold"
     relationship: independent
     note: >-
       Bradley Arthur Taylor's independent Lean 4 formalization of
-      rad(n)^122 <= 2^100049 * n^73 (asymptotically stronger exponent 73/122;
+      rad(n)^122 <= 2^100049 * n^73 (best known asymptotic exponent 73/122;
       complementary large-constant vs. small-constant explicit regimes).
 
 status:
@@ -138,9 +151,9 @@ automation:
         hardware: "local Linux workstation + API inference"
       prompting_notes: >-
         Iterative branch-by-branch elimination in pure natural-number arithmetic
-        (3-adic descent, Pocklington bounds, Euler/Sylvester/Kühnel/Acquaah–Konyagin/
-        Zelinsky bounds) with strict zero-sorry, zero-custom-axiom, and anti-spoof
-        invariants.
+        (3-adic descent, Euler-prime ratio bounds, Pocklington bounds, and
+        classical Euler/Sylvester/Kühnel/Acquaah–Konyagin/Zelinsky bounds)
+        under strict zero-sorry and standard-axiom invariants.
   spend_usd: "subscription-based"
   notes: >-
     Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via
@@ -158,9 +171,10 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Statement surface (Challenge.lean) audited manually for exact fidelity to
-    Nat.Perfect and rad(n) = ∏_{p | n} p; proofs verified mechanically by Lean
-    kernel, nanoda, and con-ron via lake comparator. No external peer review yet.
+    Statement surface (Challenge.lean) audited manually by the author for exact
+    fidelity to Nat.Perfect and rad(n) = ∏_{p | n} p; proofs verified
+    mechanically by Lean's kernel, Lean paranoid, nanoda, lean4lean, con-ron,
+    and con-leche via lake comparator. No external human peer review yet.
 
 alignment:
   namespace: "OddPerfectRadical"
