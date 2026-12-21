@@ -18,10 +18,14 @@ project:
     crossover lies at n = 2^(401477/13) ~ 10^9296.7, leaving the present bound
     strictly tighter across 33550336 < n < 10^9296.
   authors:
-    - "Pierre Gourseaud (https://orcid.org/0009-0007-6909-4737)"
+    - name: "Pierre Gourseaud"
+      github: "p-gourseaud"
+      orcid: "0009-0007-6909-4737"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Pierre Gourseaud (https://orcid.org/0009-0007-6909-4737)"
+    - name: "Pierre Gourseaud"
+      github: "p-gourseaud"
+      orcid: "0009-0007-6909-4737"
 
 classification:
   arxiv: ["math.NT"]
