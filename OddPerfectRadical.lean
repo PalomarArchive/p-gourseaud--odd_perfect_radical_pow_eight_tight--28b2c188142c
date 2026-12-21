@@ -10,8 +10,9 @@ radical bounds on perfect numbers:
 
 - For every odd perfect number `n`: `2621440 * rad(n) ^ 8 < n ^ 5`.
 - For every perfect number `n > 33550336` (even or odd): `2 ^ 21 * rad(n) ^ 8 < n ^ 5`.
-- Exact sharpness witnesses at `33550336` (fails the bound) and `8589869056`
-  (`2097200 * rad(n) ^ 8 < n ^ 5 < 2097201 * rad(n) ^ 8`).
+- Threshold sharpness witness at `33550336` (fails the bound) and near-optimality
+  witness at `8589869056` (`2097200 * rad(n) ^ 8 < n ^ 5 < 2097201 * rad(n) ^ 8`,
+  ruling out any integer coefficient `≥ 2097201`).
 
 The advertised theorem statements live in `Challenge.lean` and are connected to
 their proofs in `Solution.lean` for `lake comparator` verification.

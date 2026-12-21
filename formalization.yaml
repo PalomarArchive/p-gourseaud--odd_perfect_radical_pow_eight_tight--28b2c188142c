@@ -8,10 +8,12 @@ project:
     radical rad(n) = ∏_{p | n} p of perfect numbers:
     2621440 * rad(n)^8 < n^5 for every odd perfect number n, and
     2^21 * rad(n)^8 < n^5 for every perfect number n > 33550336 (even or odd),
-    together with sharpness witnesses at 33550336 (which violates the bound)
-    and 8589869056 (where 2097200 * rad(n)^8 < n^5 < 2097201 * rad(n)^8, within
-    0.0023% of 2^21 = 2097152). This sharpens the published journal exponents
-    of Luca–Pomerance (2010, 17/26) and Klurman (2016, 9/14, implicit constant)
+    together with a threshold-sharpness witness at 33550336 (which violates the
+    2^21 bound) and a near-optimality witness at 8589869056 (where
+    2097200 * rad(n)^8 < n^5 < 2097201 * rad(n)^8, ruling out any integer
+    coefficient >= 2097201 and placing 2^21 = 2097152 within 0.0023% of that
+    upper limit). This sharpens the published journal exponents of
+    Luca–Pomerance (2010, 17/26) and Klurman (2016, 9/14, implicit constant)
     with a small explicit constant, immediately giving constant-1 odd-case
     versions of both, and complements Bradley Arthur Taylor's December 2026
     Lean 4 preprint rad(n)^122 <= 2^100049 * n^73 (73/122 < 3/5), whose
@@ -36,16 +38,24 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      First presented as a standalone Lean 4 formalization extracted from
-      https://github.com/p-gourseaud/perfect-number (RadicalRegimeTight.lean).
-      Builds on classical elementary number-theoretic ingredients (Euler,
-      Sylvester, Touchard, Steuerwald, Kühnel, Acquaah–Konyagin,
-      Zelinsky–Roberts) and refines the radical upper-bound line of
-      Luca–Pomerance (2010) and Klurman (2016) with explicit near-optimal
-      constants in pure natural-number arithmetic. Literature checked against
-      Luca–Pomerance (2010), Acquaah–Konyagin (2012), Klurman (2016), and
-      Taylor (Dec. 2026); no claim of exhaustive literature coverage beyond
-      these cited works is made.
+      First presented by the same author in the parent Lean 4 repository
+      https://github.com/p-gourseaud/perfect-number (commit
+      089c209117ee2b6b83250237c81bbec36589a9d4, file
+      strategy/Strategy/Proofs/RadicalRegimeTight.lean, declarations
+      Strategy.Proofs.odd_perfect_radical_pow_eight_tight_v4 and
+      Strategy.Proofs.perfect_radical_pow_eight_tight_v4_all_perfect; also
+      archived in v1.0.0 at DOI 10.5281/zenodo.25443766). The present
+      repository (p-gourseaud/odd_perfect_radical_pow_eight_tight) is a
+      standalone, pruned unconditional extraction of that proof packaged for
+      lake comparator and Palomar registration without the parent repository's
+      unrelated or conditional modules. Builds on classical elementary
+      number-theoretic ingredients (Euler, Sylvester, Touchard, Steuerwald,
+      Kühnel, Acquaah–Konyagin, Zelinsky–Roberts) and refines the radical
+      upper-bound line of Luca–Pomerance (2010) and Klurman (2016) with
+      explicit small constants in pure natural-number arithmetic. Literature
+      checked against Luca–Pomerance (2010), Acquaah–Konyagin (2012), Klurman
+      (2016), and Taylor (Dec. 2026); no claim of exhaustive literature
+      coverage beyond these cited works is made.
   - title: "On the radical of a perfect number"
     authors:
       - "Florian Luca"
@@ -96,16 +106,19 @@ related_formalizations:
   - id: "https://github.com/p-gourseaud/perfect-number"
     relationship: adapts
     note: >-
-      Standalone extraction of the unconditional 5/8 radical bound and its
-      minimal unconditional dependency closure from the author's parent
-      repository (excluding all conditional abc, RH/GRH, and exploratory
-      modules).
+      Parent repository by the same author where this proof first appeared
+      (commit 089c209117ee2b6b83250237c81bbec36589a9d4,
+      strategy/Strategy/Proofs/RadicalRegimeTight.lean). This standalone
+      repository extracts only the minimal unconditional dependency closure
+      needed for the 5/8 radical bound, excluding all conditional abc, RH/GRH,
+      and exploratory modules.
   - id: "https://github.com/batchatco/opn-radical-threshold"
     relationship: independent
     note: >-
       Bradley Arthur Taylor's independent Lean 4 formalization of
-      rad(n)^122 <= 2^100049 * n^73 (best known asymptotic exponent 73/122;
-      complementary large-constant vs. small-constant explicit regimes).
+      rad(n)^122 <= 2^100049 * n^73 (the strongest asymptotic exponent, 73/122,
+      among the works compared here; complementary large-constant vs.
+      small-constant explicit regimes).
 
 status:
   scope: >-
@@ -113,8 +126,9 @@ status:
     number arithmetic using only standard Mathlib definitions:
     (1) 2621440 * rad(n)^8 < n^5 for every odd perfect number n;
     (2) 2^21 * rad(n)^8 < n^5 for every perfect number n > 33550336;
-    (3) sharpness witnesses showing 33550336 fails the bound and 8589869056
-    satisfies 2097200 * rad(n)^8 < n^5 < 2097201 * rad(n)^8.
+    (3) witnesses certifying sharpness of the threshold 33550336 for 2^21 and
+    near-optimality of 2^21 = 2097152 via 8589869056 (2097200 * rad(n)^8 <
+    n^5 < 2097201 * rad(n)^8, ruling out any integer coefficient >= 2097201).
     All external conjectures and unrelated modules from the parent repository
     have been omitted.
   sorry_count: 0
@@ -177,8 +191,9 @@ review:
   notes: >-
     Statement surface (Challenge.lean) audited manually by the author for exact
     fidelity to Nat.Perfect and rad(n) = ∏_{p | n} p; proofs verified
-    mechanically by Lean's kernel, Lean paranoid, nanoda, lean4lean, con-ron,
-    and con-leche via lake comparator. No external human peer review yet.
+    mechanically by Lean's default kernel, NanoDa, and con-ron via
+    ./scripts/verify-comparator.sh (lake comparator). No external human peer
+    review yet.
 
 alignment:
   namespace: "OddPerfectRadical"
@@ -193,11 +208,14 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Combines the odd bound with Euclid–Euler for even perfect numbers n > 33550336."
-    - source: "Sharpness at 33550336 and 8589869056"
+    - source: "Threshold sharpness at 33550336 and near-optimality upper limit 2097201 at 8589869056"
       lean: "OddPerfectRadical.perfect_radical_pow_eight_sharpness"
       module: "Solution"
       status: "proved"
-      note: "Certifies failure at 33550336 and ratio in (2097200, 2097201) at 8589869056 vs 2^21 = 2097152."
+      note: >-
+        Certifies failure of 2^21 at 33550336 (sharp lower threshold) and
+        2097200 * rad(n)^8 < n^5 < 2097201 * rad(n)^8 at 8589869056 (ruling out
+        any integer coefficient >= 2097201, leaving 2^21 = 2097152 near-optimal).
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, lake comparator, and PalomarRegistry/PalomarTemplate.

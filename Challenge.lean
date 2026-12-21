@@ -29,10 +29,12 @@ theorem OddPerfectRadical.perfect_radical_pow_eight
     2 ^ 21 * (∏ p ∈ n.primeFactors, p) ^ 8 < n ^ 5 := by
   sorry
 
-/-- Sharpness of both the threshold `33550336` and the constant `2 ^ 21 = 2097152`:
-`33550336` is perfect and fails `2 ^ 21 * rad(n) ^ 8 < n ^ 5`, while the next
+/-- Sharpness of the threshold `33550336` and near-optimality of the constant
+`2 ^ 21 = 2097152`: `33550336` is perfect and fails `2 ^ 21 * rad(n) ^ 8 < n ^ 5`
+(so the lower threshold `33550336 < n` is sharp for `2 ^ 21`), while the next
 perfect number `8589869056` satisfies
-`2097200 * rad(n) ^ 8 < n ^ 5 < 2097201 * rad(n) ^ 8`. -/
+`2097200 * rad(n) ^ 8 < n ^ 5 < 2097201 * rad(n) ^ 8`, ruling out any integer
+coefficient `≥ 2097201` (leaving `2 ^ 21 = 2097152` near-optimal). -/
 theorem OddPerfectRadical.perfect_radical_pow_eight_sharpness :
     (Nat.Perfect 33550336 ∧
       33550336 ^ 5 < 2 ^ 21 * (∏ p ∈ (33550336 : ℕ).primeFactors, p) ^ 8) ∧
