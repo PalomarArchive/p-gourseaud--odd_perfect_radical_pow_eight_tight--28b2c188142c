@@ -34,28 +34,34 @@ classification:
   msc2020: ["11A25"]
 
 sources:
-  - title: "Explicit 5/8 radical bounds 2621440 * rad(n)^8 < n^5 (odd perfect) and 2^21 * rad(n)^8 < n^5 (all perfect n > 33550336)"
-    type: original-proof
-    relationship: other
-    note: >-
-      First presented by the same author in the parent Lean 4 repository
-      https://github.com/p-gourseaud/perfect-number (commit
-      089c209117ee2b6b83250237c81bbec36589a9d4, file
-      strategy/Strategy/Proofs/RadicalRegimeTight.lean, declarations
+  - title: "p-gourseaud/perfect-number: Explicit 5/8 radical bounds for perfect numbers"
+    authors:
+      - "Pierre Gourseaud"
+    id: "https://github.com/p-gourseaud/perfect-number/tree/089c209117ee2b6b83250237c81bbec36589a9d4"
+    type: other
+    location: >-
+      GitHub Lean 4 repository, commit 089c209117ee2b6b83250237c81bbec36589a9d4,
+      file strategy/Strategy/Proofs/RadicalRegimeTight.lean, declarations
       Strategy.Proofs.odd_perfect_radical_pow_eight_tight_v4 and
       Strategy.Proofs.perfect_radical_pow_eight_tight_v4_all_perfect; also
-      archived in v1.0.0 at DOI 10.5281/zenodo.25443766). The present
-      repository (p-gourseaud/odd_perfect_radical_pow_eight_tight) is a
-      standalone, pruned unconditional extraction of that proof packaged for
-      lake comparator and Palomar registration without the parent repository's
-      unrelated or conditional modules. Builds on classical elementary
-      number-theoretic ingredients (Euler, Sylvester, Touchard, Steuerwald,
-      Kühnel, Acquaah–Konyagin, Zelinsky–Roberts) and refines the radical
-      upper-bound line of Luca–Pomerance (2010) and Klurman (2016) with
-      explicit small constants in pure natural-number arithmetic. Literature
-      checked against Luca–Pomerance (2010), Acquaah–Konyagin (2012), Klurman
-      (2016), and Taylor (Dec. 2026); no claim of exhaustive literature
-      coverage beyond these cited works is made.
+      archived in v1.0.0 at https://doi.org/10.5281/zenodo.25443766
+    relationship: adapts
+    license: "Apache-2.0"
+    author_endorsement: participated
+    note: >-
+      Earlier Lean 4 development by Pierre Gourseaud where this 5/8 radical
+      bound and its proof first appeared. The present repository
+      (p-gourseaud/odd_perfect_radical_pow_eight_tight) adapts and extracts
+      only the minimal unconditional dependency closure of that proof
+      (omitting all unrelated and conditional modules) into a standalone
+      Challenge/Solution package for lake comparator and Palomar registration.
+      Builds on classical elementary number-theoretic results (Euler,
+      Sylvester, Touchard, Steuerwald, Kühnel, Acquaah–Konyagin,
+      Zelinsky–Roberts) and refines the radical upper-bound line of
+      Luca–Pomerance (2010) and Klurman (2016) with explicit small constants.
+      Literature checked against Luca–Pomerance (2010), Acquaah–Konyagin
+      (2012), Klurman (2016), and Taylor (Dec. 2026); no claim of exhaustive
+      literature coverage beyond these cited works is made.
   - title: "On the radical of a perfect number"
     authors:
       - "Florian Luca"
@@ -122,8 +128,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete, unconditional Lean 4 proof of three statements in pure natural
-    number arithmetic using only standard Mathlib definitions:
+    Complete, unconditional Lean 4 proof of three statements expressed directly
+    over ℕ using only standard Mathlib definitions:
     (1) 2621440 * rad(n)^8 < n^5 for every odd perfect number n;
     (2) 2^21 * rad(n)^8 < n^5 for every perfect number n > 33550336;
     (3) witnesses certifying sharpness of the threshold 33550336 for 2^21 and
@@ -168,10 +174,14 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local Linux workstation + API inference"
       prompting_notes: >-
-        Iterative branch-by-branch elimination in pure natural-number arithmetic
-        (3-adic descent, Euler-prime ratio bounds, Pocklington bounds, and
-        classical Euler/Sylvester/Kühnel/Acquaah–Konyagin/Zelinsky bounds)
-        under strict zero-sorry and standard-axiom invariants.
+        Iterative branch-by-branch elimination combining multiplicative
+        unit-order arguments in (ZMod q)ˣ (ruling out q ≡ 2 mod 3 in C1/C2 and
+        H2a/H2b), recursive prime-chain descent in C1, Euler-prime ratio and
+        Brauer/Hagis–McDaniel bounds, 3-adic valuation contradictions,
+        Pocklington primality certificates in specific H2b subcases, and
+        classical prerequisites (Euler, Sylvester, Touchard, Steuerwald,
+        Kühnel, Acquaah–Konyagin, Zelinsky–Roberts), under strict zero-sorry
+        and standard-axiom invariants.
   spend_usd: "subscription-based"
   notes: >-
     Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via

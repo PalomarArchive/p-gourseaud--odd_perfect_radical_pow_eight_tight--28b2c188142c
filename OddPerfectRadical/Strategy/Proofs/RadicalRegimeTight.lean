@@ -10,13 +10,14 @@ import Mathlib.Tactic.NormNum.Prime
 /-!
 # Track 4 — Tight Radical Regime V4 (`2621440 / 2^21`, `327 * K^4`, 3-adic breakthrough & 31/50 dichotomy)
 
-Major improvement in pure `ℕ` arithmetic (zero `ℝ`, zero `sorry`, zero `axiom`,
-zero `native_decide`, zero `instance`) over `RadicalRegimeTightV3`:
-- **Block 0**: `_v4` foundation, Euler-prime bounds (`3481/3541`, `49/19`, `361/127`, `q % 3 = 2`);
+Major improvement (zero `sorry`, zero `axiom`, zero `native_decide`, zero `instance`)
+over `RadicalRegimeTightV3`, combining natural/integer arithmetic, multiplicative
+unit-order arguments in `ZMod`, and verified Pocklington primality certificates:
+- **Block 0**: `_v4` foundation, Euler-prime bounds (`3481/3541`, `49/19`, `361/127`, `q % 3 = 2` via unit order in `(ZMod q)ˣ`);
 - **Block 1**: unconditional destruction of Primal Wall #1 `H2a` and `5 ≤ α ∨ Branch H → rad^50 < n^31` (ZERO `10^17`);
 - **Block 2**: closure of `6/7` `C2` sub-branches under `31/50`, `C2(2d-iii)` upgrade (`130321*p^4 < 258064*n < 2*n`, `1.29B`), and `K^4` / `p ≤ 61` bridges (ZERO `10^17`);
-- **Block 3**: complete `C1` descent (`327 * K^4`), Master Dichotomy, and Single Lever (`n ≤ K^100 → rad^50 < n^31`, ZERO `10^17`);
-- **Block 4**: 3-adic breakthrough (`3 * r^(f-1) * rad ≤ p * m`), Pocklington `< 2^20`, complete closure of `H2a`, `H2b`, `H1`, `5 ≤ α` → `odd_perfect_radical_pow_eight_tight_v4` (`2621440` & `2^21`);
+- **Block 3**: complete `C1` chain descent (`327 * K^4`), Master Dichotomy, and Single Lever (`n ≤ K^100 → rad^50 < n^31`, ZERO `10^17`);
+- **Block 4**: 3-adic breakthrough (`3 * r^(f-1) * rad ≤ p * m`), Pocklington primality certificates (`< 2^20`) for specific `H2b` subcases, complete closure of `H2a`, `H2b`, `H1`, `5 ≤ α` → `odd_perfect_radical_pow_eight_tight_v4` (`2621440` & `2^21`);
 - **Block 5**: even perfect numbers & dual optimality (`33550336`, `8589869056`), `ℚ` LP certificates, `> 146×` anti-*spoof* filter.
 -/
 
