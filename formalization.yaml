@@ -175,13 +175,16 @@ automation:
         hardware: "local Linux workstation + API inference"
       prompting_notes: >-
         Iterative branch-by-branch elimination combining multiplicative
-        unit-order arguments in (ZMod q)ˣ (ruling out q ≡ 2 mod 3 in C1/C2 and
-        H2a/H2b), recursive prime-chain descent in C1, Euler-prime ratio and
-        Brauer/Hagis–McDaniel bounds, 3-adic valuation contradictions,
-        Pocklington primality certificates in specific H2b subcases, and
-        classical prerequisites (Euler, Sylvester, Touchard, Steuerwald,
-        Kühnel, Acquaah–Konyagin, Zelinsky–Roberts), under strict zero-sorry
-        and standard-axiom invariants.
+        unit-order arguments in (ZMod q)ˣ (ruling out q ≡ 2 mod 3 in C1/C2; in
+        H2a and H2b with f ≥ 5, handling q ≡ 2 mod 3 by splitting on whether q²
+        divides the chosen divisor-sum factor σ(r^(2f)) and, when another
+        divisor-sum factor is needed, using the unit-order argument to force its
+        prime to have exponent at least two in m), recursive prime-chain descent
+        in C1, Euler-prime ratio and Brauer/Hagis–McDaniel bounds, 3-adic
+        valuation contradictions, Pocklington primality certificates in specific
+        H2b subcases, and classical prerequisites (Euler, Sylvester, Touchard,
+        Steuerwald, Kühnel, Acquaah–Konyagin, Zelinsky–Roberts), under strict
+        zero-sorry and standard-axiom invariants.
   spend_usd: "subscription-based"
   notes: >-
     Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via
